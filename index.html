@@ -1,0 +1,663 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fce9ed">
+<title>A Little Hug for My Pretty Girl 💗</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+
+:root {
+  --pink: #fce9ed;
+  --deep-pink: #e99baa;
+  --rose: #c96f85;
+  --sage: #a9bba2;
+  --dark-sage: #647d62;
+  --cream: #fffaf5;
+  --ink: #594b4b;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--pink);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: none;
+}
+
+.hidden { display: none !important; }
+
+#hearts {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.heart {
+  position: absolute;
+  bottom: -40px;
+  opacity: .45;
+  animation: floatUp linear forwards;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-110vh) rotate(35deg);
+    opacity: 0;
+  }
+}
+
+.screen {
+  min-height: 100svh;
+  padding: 35px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+}
+
+.container {
+  width: 100%;
+  max-width: 440px;
+  text-align: center;
+}
+
+.eyebrow {
+  color: var(--dark-sage);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 10px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+h1, h2 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 500;
+}
+
+h1 {
+  font-size: clamp(36px, 10vw, 48px);
+  line-height: 1.15;
+  margin-bottom: 14px;
+}
+
+h2 {
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+p {
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.subtitle {
+  max-width: 310px;
+  margin: 0 auto 28px;
+  color: #806e6e;
+}
+
+.primary-btn {
+  background: var(--dark-sage);
+  color: white;
+  border-radius: 40px;
+  padding: 15px 26px;
+  font-weight: 600;
+  box-shadow: 0 7px 18px #647d6230;
+  transition: .25s;
+}
+
+.primary-btn:active {
+  transform: scale(.96);
+}
+
+.secondary-btn {
+  color: var(--dark-sage);
+  background: #a9bba225;
+  padding: 13px 22px;
+  border-radius: 30px;
+  font-weight: 600;
+  margin-top: 12px;
+}
+
+/* ENVELOPE */
+
+.envelope {
+  width: 220px;
+  height: 145px;
+  background: #d9b7a8;
+  margin: 55px auto 35px;
+  position: relative;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 15px 30px #936f6f25;
+  transition: transform .3s;
+}
+
+.envelope:hover {
+  transform: translateY(-5px);
+}
+
+.envelope:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-left: 110px solid transparent;
+  border-right: 110px solid transparent;
+  border-top: 85px solid #c99e91;
+  z-index: 3;
+  transform-origin: top;
+  transition: transform .6s;
+}
+
+.envelope.open:before {
+  transform: rotateX(180deg);
+  z-index: 0;
+}
+
+.envelope:after {
+  content: "💗";
+  position: absolute;
+  top: 58px;
+  left: 95px;
+  font-size: 30px;
+  z-index: 4;
+}
+
+.letter-paper {
+  position: absolute;
+  width: 185px;
+  height: 125px;
+  background: var(--cream);
+  left: 17px;
+  top: 10px;
+  border-radius: 5px;
+  transition: transform .8s;
+}
+
+.envelope.open .letter-paper {
+  transform: translateY(-100px);
+}
+
+.tap-hint {
+  font-size: 12px;
+  color: #947d7d;
+  margin-top: 18px;
+}
+
+/* CARDS */
+
+.paper {
+  background: var(--cream);
+  border-radius: 24px;
+  padding: 30px 24px;
+  box-shadow: 0 12px 40px #986c6c15;
+  text-align: left;
+}
+
+.paper .center { text-align: center; }
+
+.letter-text {
+  white-space: pre-line;
+  font-size: 14px;
+  line-height: 2;
+}
+
+.signature {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 22px;
+  color: var(--rose);
+  margin-top: 22px;
+}
+
+.section-label {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--dark-sage);
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+/* LITTLE NOTES */
+
+.note-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.note {
+  min-height: 125px;
+  background: #fffaf5;
+  padding: 20px 12px;
+  border-radius: 17px;
+  box-shadow: 0 5px 15px #94787812;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  transition: .2s;
+  color: var(--ink);
+}
+
+.note:active {
+  transform: scale(.96);
+}
+
+.note span {
+  font-size: 25px;
+}
+
+.note small {
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* BOTTLE */
+
+.bottle {
+  font-size: 100px;
+  margin: 20px 0 5px;
+  animation: sway 3s infinite ease-in-out;
+  cursor: pointer;
+}
+
+@keyframes sway {
+  0%,100% { transform: rotate(-5deg); }
+  50% { transform: rotate(5deg); }
+}
+
+.message-box {
+  background: #ffffffbd;
+  padding: 22px;
+  border-radius: 20px;
+  margin: 18px 0;
+  min-height: 95px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+/* FINAL */
+
+.kisses {
+  font-size: 48px;
+  letter-spacing: 5px;
+  margin: 25px 0;
+  animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+  50% { transform: translateY(-8px); }
+}
+
+.final-card {
+  background: var(--cream);
+  padding: 35px 23px;
+  border-radius: 28px;
+  box-shadow: 0 15px 40px #986c6c18;
+}
+
+.footer {
+  margin-top: 28px;
+  font-size: 11px;
+  color: #947e7e;
+}
+
+.navigation {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 25px;
+}
+
+button:focus-visible {
+  outline: 3px solid var(--rose);
+  outline-offset: 4px;
+}
+
+@media(max-width:360px) {
+  .paper { padding: 24px 17px; }
+  .note-grid { gap: 8px; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="hearts"></div>
+
+<!-- SCREEN 1: WELCOME -->
+
+<section class="screen" id="welcome">
+  <div class="container">
+    <div class="eyebrow">A tiny surprise, made with love</div>
+
+    <h1>Hey, my<br>pretty girl 💗</h1>
+
+    <p class="subtitle">
+      I know today might not be your favourite day,
+      so I made a little something to hopefully
+      put a smile on your face.
+    </p>
+
+    <div class="envelope" id="envelope"
+      onclick="openEnvelope()">
+      <div class="letter-paper"></div>
+    </div>
+
+    <p class="tap-hint">Psst... tap the little envelope ♡</p>
+
+    <div class="footer">Made with all my love, just for you.</div>
+  </div>
+</section>
+
+<!-- SCREEN 2: LETTER -->
+
+<section class="screen hidden" id="letter">
+  <div class="container">
+    <div class="eyebrow">A little note for you 🌷</div>
+
+    <div class="paper">
+      <div class="center">
+        <div style="font-size:35px;margin-bottom:15px">💌</div>
+        <h2>To my favourite girl</h2>
+        <p style="color:#9a8282;margin-bottom:23px">
+          A little reminder from your favourite person.
+        </p>
+      </div>
+
+      <div class="letter-text">My love,
+
+I wish I could be right next to you right now, holding you close, kissing your forehead and making sure you're as comfortable as possible.
+
+I know you're not feeling your best, baby, and I wish I could magically make all the discomfort disappear.
+
+Since I can't do that, I made you this little corner of the internet to remind you of something very important: YOU ARE SO LOVED.
+
+Please take it easy, get some rest, drink some water and be gentle with yourself. You don't have to be cheerful every second. You don't have to pretend you're okay when you're not.
+
+Even on your slow days, your quiet days and your not-so-good days, you're still my favourite girl.
+
+I hope this little surprise makes you smile, even if it's just for a second.
+
+Get better soon, my pretty girl. I have so many kisses, cuddles and forehead kisses waiting for you.
+
+      <div class="signature">Forever your girl ♡</div>
+    </div>
+
+    <div class="navigation">
+      <button class="primary-btn" onclick="showScreen('notes')">
+        A few little reminders →
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- SCREEN 3: REMINDERS -->
+
+<section class="screen hidden" id="notes">
+  <div class="container">
+    <div class="eyebrow">Things I need you to remember</div>
+
+    <h2>Little reminders 💗</h2>
+
+    <p class="subtitle">
+      Tap each little card whenever you need a reminder.
+    </p>
+
+    <div class="note-grid">
+
+      <button class="note" onclick="showNote(0)">
+        <span>🌷</span>
+        <small>When you need comfort</small>
+      </button>
+
+      <button class="note" onclick="showNote(1)">
+        <span>🧸</span>
+        <small>When you need a hug</small>
+      </button>
+
+      <button class="note" onclick="showNote(2)">
+        <span>☁️</span>
+        <small>When you feel overwhelmed</small>
+      </button>
+
+      <button class="note" onclick="showNote(3)">
+        <span>💌</span>
+        <small>When you need love</small>
+      </button>
+
+      <button class="note" onclick="showNote(4)">
+        <span>🌸</span>
+        <small>When you need to smile</small>
+      </button>
+
+      <button class="note" onclick="showNote(5)">
+        <span>💗</span>
+        <small>Just because</small>
+      </button>
+
+    </div>
+
+    <div class="message-box" id="noteMessage">
+      Choose a little reminder, pretty girl ♡
+    </div>
+
+    <button class="primary-btn" onclick="showScreen('bottle')">
+      There's more for you →
+    </button>
+  </div>
+</section>
+
+<!-- SCREEN 4: MESSAGE BOTTLE -->
+
+<section class="screen hidden" id="bottle">
+  <div class="container">
+    <div class="eyebrow">A bottle full of love</div>
+
+    <h2>Open when you need me 💌</h2>
+
+    <p class="subtitle">
+      I put some little pieces of my heart in here.
+      Pick one, baby.
+    </p>
+
+    <div class="bottle" onclick="drawMessage()">🫙</div>
+
+    <div class="message-box" id="bottleMessage">
+      Tap the bottle to get a little message ♡
+    </div>
+
+    <button class="secondary-btn" onclick="drawMessage()">
+      Another little message ↻
+    </button>
+
+    <div class="navigation">
+      <button class="primary-btn" onclick="showScreen('final')">
+        One last thing, my love →
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- SCREEN 5: FINAL SURPRISE -->
+
+<section class="screen hidden" id="final">
+  <div class="container">
+    <div class="eyebrow">One last thing...</div>
+
+    <div class="final-card">
+      <div style="font-size:50px">🌷</div>
+
+      <h2>Feel better soon, my pretty girl.</h2>
+
+      <p style="margin-top:18px">
+        If I could, I'd wrap you in the biggest,
+        warmest hug, kiss your forehead a thousand
+        times and stay right beside you until you
+        felt better.
+      </p>
+
+      <div class="kisses">💋 💗 💋</div>
+
+      <h2 style="color:var(--rose);font-size:25px">
+        A thousand kisses until you feel better.
+      </h2>
+
+      <p style="margin-top:20px">
+        I love you, my girl. Please get some rest.
+        Your favourite human is always rooting for you.
+      </p>
+
+      <div class="signature">All my love, always ♡</div>
+    </div>
+
+    <button class="secondary-btn" onclick="showScreen('welcome')">
+      Read it all again ↻
+    </button>
+
+    <div class="footer">You are loved more than you know. ♡</div>
+  </div>
+</section>
+
+<script>
+
+// SCREEN NAVIGATION
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(screen => {
+    screen.classList.add('hidden');
+  });
+
+  document.getElementById(id).classList.remove('hidden');
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ENVELOPE ANIMATION
+
+function openEnvelope() {
+  const envelope = document.getElementById('envelope');
+  envelope.classList.add('open');
+
+  setTimeout(() => {
+    showScreen('letter');
+  }, 900);
+}
+
+// INTERACTIVE REMINDERS
+
+const reminders = [
+  "You are allowed to slow down, baby. Rest is productive too. I am so proud of you. 🌷",
+
+  "Imagine me wrapping my arms around you, pulling you close and giving you the longest hug ever. 🧸",
+
+  "Take a deep breath, my love. One thing at a time. You don't have to figure everything out today. ☁️",
+
+  "You are loved on your best days and your worst days. Nothing changes that. 💌",
+
+  "You have the prettiest smile and I hope I get to see it again very soon. 🌸",
+
+  "In case nobody has told you today: you're precious, you're important and you're my favourite person. 💗"
+];
+
+function showNote(index) {
+  document.getElementById('noteMessage').textContent =
+    reminders[index];
+}
+
+// MESSAGE BOTTLE
+
+const bottleMessages = [
+  "I wish I could kiss your forehead right now. 💋",
+
+  "Reminder: You are someone's entire world. Mine, actually. 💗",
+
+  "Please drink some water, take your medicine if prescribed, and get some rest, baby. 🌷",
+
+  "I hope tomorrow is kinder to you than today has been. ☀️",
+
+  "Sending you one virtual hug, two forehead kisses and unlimited love. 🧸",
+
+  "You don't have to earn my love by being okay all the time. ❤️",
+
+  "I wish I could pause the world and just take care of you for a while. 💌",
+
+  "You're my favourite notification, favourite person and favourite everything. 🥹",
+
+  "If love could heal everything, you'd be feeling better already. 💗",
+
+  "Close your eyes for a second and imagine me giving you the biggest hug."
+];
+
+let lastMessage = -1;
+
+function drawMessage() {
+  let index;
+
+  do {
+    index = Math.floor(Math.random() * bottleMessages.length);
+  } while (index === lastMessage);
+
+  lastMessage = index;
+
+  document.getElementById('bottleMessage').textContent =
+    bottleMessages[index];
+}
+
+// FLOATING HEARTS
+
+const heartContainer = document.getElementById('hearts');
+
+function createHeart() {
+  const heart = document.createElement('div');
+  heart.className = 'heart';
+
+  const symbols = ['♡', '💗', '💕', '🌷'];
+  heart.textContent = symbols[
+    Math.floor(Math.random() * symbols.length)
+  ];
+
+  heart.style.left = Math.random() * 100 + '%';
+  heart.style.fontSize = (12 + Math.random() * 18) + 'px';
+  heart.style.animationDuration = (7 + Math.random() * 7) + 's';
+
+  heartContainer.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 14000);
+}
+
+setInterval(createHeart, 850);
+
+</script>
+
+</body>
+</html>
